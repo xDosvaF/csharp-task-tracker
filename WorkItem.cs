@@ -2,28 +2,30 @@ namespace task_tracker
 {
     public class WorkItem
     {
-        private int WorkItemId { get; set; }
-        private string? Description { get; set; }
+        public int WorkItemId { get; set; }
+        public string? Description { get; set; }
 
-        private enum StatusItem
+        public enum StatusItem
         {
             todo,
             in_progress,
             done,
         }
 
-        private StatusItem Status { get; set; }
-        private DateTime CreatedAt { get; set; }
-        private DateTime UpdateAt { get; set; }
+        public StatusItem Status { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdateAt { get; set; }
 
         public WorkItem(int _WorkItemId, string _Description)
         {
-            WorkItem = _WorkItemId;
+            WorkItemId = _WorkItemId;
             Description = _Description;
             Status = StatusItem.todo;
             CreatedAt = DateTime.Today;
             UpdateAt = DateTime.Today;
         }
+
+        public int GetWorkItemId() => WorkItemId;
 
         public void Update(string description)
         {
